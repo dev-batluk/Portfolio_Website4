@@ -164,7 +164,11 @@ export function MagneticButton({
   );
 
   const sharedClasses = `group relative inline-flex items-center justify-center overflow-hidden transition-transform active:scale-[0.97] ${variantClasses} ${sheenClass} ${className}`;
-  const wrapperClass = className.includes('w-full') ? 'flex w-full' : 'inline-flex';
+  const wrapperClass = className.includes('w-full')
+    ? className.includes('sm:w-auto')
+      ? 'flex w-full sm:inline-flex sm:w-auto'
+      : 'flex w-full'
+    : 'inline-flex';
 
   return (
     <motion.div

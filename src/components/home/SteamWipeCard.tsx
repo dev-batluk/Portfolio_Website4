@@ -601,7 +601,7 @@ export function SteamWipeCard({ config }: { config: SteamPromoConfigRow }) {
       <Reveal delay={0.08}>
         <div
           ref={containerRef}
-          className={`relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border bg-slate-dark transition-all duration-700 sm:aspect-[16/9] ${
+          className={`relative flex min-h-[340px] w-full flex-col overflow-hidden rounded-[22px] border bg-slate-dark transition-all duration-700 sm:block sm:aspect-[16/9] sm:min-h-0 ${
             revealed
               ? 'border-amber/40 shadow-[inset_0_1px_0_rgba(247,240,230,0.18),0_22px_56px_-18px_rgba(222,122,53,0.34)]'
               : 'border-ink/14 shadow-[inset_0_1px_0_rgba(247,240,230,0.14),0_18px_40px_-18px_rgba(4,3,2,0.8)]'
@@ -630,19 +630,19 @@ export function SteamWipeCard({ config }: { config: SteamPromoConfigRow }) {
 
           {/* Underlay offer — locked to z-0 behind fog, promoted to z-20 on reveal */}
           <div
-            className={`absolute inset-0 flex flex-col justify-between p-5 sm:p-9 ${
+            className={`relative flex flex-1 flex-col justify-between gap-6 p-4 sm:absolute sm:inset-0 sm:gap-0 sm:p-9 ${
               revealed ? 'z-20' : 'z-0 pointer-events-none'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="liquid-glass-subtle rounded-full px-3.5 py-1 text-xs font-semibold text-amber-bright tabular-nums">
+              <span className="liquid-glass-subtle rounded-full px-3 py-1 text-xs font-semibold text-amber-bright tabular-nums sm:px-3.5">
                 {discountBadge}
               </span>
               {revealed && (
                 <button
                   type="button"
                   onClick={resetGlass}
-                  className="liquid-glass-subtle inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1 text-xs text-ink/85 transition hover:border-amber/40 hover:text-ink"
+                  className="liquid-glass-subtle inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] text-ink/85 transition hover:border-amber/40 hover:text-ink sm:min-h-[36px] sm:px-3.5 sm:text-xs"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Запотеть снова
@@ -650,9 +650,9 @@ export function SteamWipeCard({ config }: { config: SteamPromoConfigRow }) {
               )}
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5 sm:space-y-4">
               <div className="max-w-lg space-y-1.5">
-                <h3 className="font-sculpt text-3xl leading-tight text-ink sm:text-5xl">
+                <h3 className="font-sculpt text-2xl leading-[1.12] text-ink sm:text-5xl sm:leading-tight">
                   {config.headline}
                 </h3>
                 <p className="text-xs leading-relaxed text-ink/85 sm:text-sm">
@@ -660,13 +660,13 @@ export function SteamWipeCard({ config }: { config: SteamPromoConfigRow }) {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative inline-flex">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <div className="relative flex w-full sm:inline-flex sm:w-auto">
                   <button
                     type="button"
                     onClick={handleCopyPromo}
                     title="Скопировать промокод"
-                    className="liquid-glass group inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-4 py-2 transition hover:border-amber/50 active:scale-[0.97]"
+                    className="liquid-glass group inline-flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-full px-4 py-2 transition hover:border-amber/50 active:scale-[0.97] sm:min-h-[46px] sm:w-auto sm:justify-start"
                   >
                     <span className="font-mono text-sm font-semibold tracking-widest text-amber-bright uppercase">
                       {config.promoCode}
@@ -700,7 +700,7 @@ export function SteamWipeCard({ config }: { config: SteamPromoConfigRow }) {
                   href={`/booking?promo=${encodeURIComponent(config.promoCode)}`}
                   variant="primary"
                   sheen
-                  className="min-h-[46px] rounded-full px-6 py-2 text-xs sm:text-sm"
+                  className="min-h-[44px] w-full rounded-full px-5 py-2 text-xs sm:min-h-[46px] sm:w-auto sm:px-6 sm:text-sm"
                 >
                   <span>Применить к брони</span>
                   <FlyoutArrow className="h-4 w-4" strokeWidth={2} />
